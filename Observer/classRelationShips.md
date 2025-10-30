@@ -1,0 +1,5 @@
+| Role                        | Class (Abstract / Concrete)              | Description |
+|-----------------------------|------------------------------------------|-------------|
+| **Subject (Publisher)**     | `Subject` (abstract) / `NodeElement` (concrete) | Holds a list of observers (`std::map<std::string, Observer*> observers`). When state changes, it notifies observers through `notifyDirtyState()`. |
+| **Observer (Subscriber)**   | `Observer` (abstract) / `StyleObserver` (concrete) | Receives updates from the subject via `RenderDirtyState()`. In your case, it reacts to style changes. |
+| **Concrete Component using Subject** | `VMLButtonElement`                  | Uses a `NodeElement` internally as its subject (`m_rendererSubject`). When style changes, it triggers notifications to relevant observers (e.g., `StyleRenderObserver`). |
